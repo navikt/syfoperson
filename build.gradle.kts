@@ -5,7 +5,7 @@ version = "1.0.0"
 
 val jacksonDataTypeVersion = "2.23.0"
 val jacksonDatabindVersion = "3.3.0"
-val jedisVersion = "7.5.3"
+val jedisVersion = "8.1.0"
 val ktorVersion = "3.6.2"
 val logbackVersion = "1.6.8"
 val logstashEncoderVersion = "9.0"
