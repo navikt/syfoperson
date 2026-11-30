@@ -10,7 +10,7 @@ val ktorVersion = "3.6.2"
 val logbackVersion = "1.6.8"
 val logstashEncoderVersion = "9.0"
 val mockkVersion = "1.14.12"
-val nimbusJoseJwtVersion = "10.10"
+val nimbusJoseJwtVersion = "10.11"
 val micrometerRegistryVersion = "1.18.0"
 
 plugins {
