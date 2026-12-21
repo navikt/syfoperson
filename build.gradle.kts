@@ -3,15 +3,15 @@ import com.adarshr.gradle.testlogger.theme.ThemeType
 group = "no.nav.syfo"
 version = "1.0.0"
 
-val jacksonDataTypeVersion = "2.23.0"
-val jacksonDatabindVersion = "3.3.0"
+val jacksonDataTypeVersion = "2.23.1"
+val jacksonDatabindVersion = "3.3.1"
 val jedisVersion = "8.1.0"
-val ktorVersion = "3.6.2"
-val logbackVersion = "1.6.8"
+val ktorVersion = "3.6.3"
+val logbackVersion = "1.6.10"
 val logstashEncoderVersion = "9.0"
 val mockkVersion = "1.14.13"
 val nimbusJoseJwtVersion = "10.11.1"
-val micrometerRegistryVersion = "1.18.0"
+val micrometerRegistryVersion = "1.18.1"
 
 plugins {
     kotlin("jvm") version "2.5.0"
