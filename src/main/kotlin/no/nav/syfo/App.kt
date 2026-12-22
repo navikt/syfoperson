@@ -22,10 +22,11 @@ import no.nav.syfo.client.ssb.SsbClient
 import no.nav.syfo.client.veiledertilgang.VeilederTilgangskontrollClient
 import no.nav.syfo.client.wellknown.getWellKnown
 import org.slf4j.LoggerFactory
+import redis.clients.jedis.ConnectionPoolConfig
 import redis.clients.jedis.DefaultJedisClientConfig
 import redis.clients.jedis.HostAndPort
-import redis.clients.jedis.JedisPool
-import redis.clients.jedis.JedisPoolConfig
+import redis.clients.jedis.RedisClient
+import redis.clients.jedis.SslOptions
 
 const val applicationPort = 8080
 
@@ -34,21 +35,29 @@ fun main() {
     val environment = Environment()
     val valkeyConfig = environment.valkeyConfig
     val cache = ValkeyStore(
-        JedisPool(
-            JedisPoolConfig().also {
-                it.setMaxTotal(32) // default is 8
-                it.setMaxIdle(32) // default is 8
-                it.setMinIdle(16) // default is 0
-            },
-            HostAndPort(valkeyConfig.host, valkeyConfig.port),
-            DefaultJedisClientConfig.builder()
-                .autoNegotiateProtocol(false)
-                .ssl(valkeyConfig.ssl)
-                .user(valkeyConfig.valkeyUsername)
-                .password(valkeyConfig.valkeyPassword)
-                .database(valkeyConfig.valkeyDB)
-                .build()
-        )
+        RedisClient.builder()
+            .hostAndPort(HostAndPort(valkeyConfig.host, valkeyConfig.port))
+            .poolConfig(
+                ConnectionPoolConfig().also {
+                    it.maxTotal = 32 // default is 8
+                    it.maxIdle = 32 // default is 8
+                    it.minIdle = 16 // default is 0
+                }
+            )
+            .clientConfig(
+                DefaultJedisClientConfig.builder()
+                    .autoNegotiateProtocol(false)
+                    .apply {
+                        if (valkeyConfig.ssl) {
+                            sslOptions(SslOptions.defaults())
+                        }
+                    }
+                    .user(valkeyConfig.valkeyUsername)
+                    .password(valkeyConfig.valkeyPassword)
+                    .database(valkeyConfig.valkeyDB)
+                    .build(),
+            )
+            .build(),
     )
     val azureAdClient = AzureAdClient(
         azureAppClientId = environment.azureAppClientId,
