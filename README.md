@@ -21,7 +21,7 @@ The information retrieved by Syfoperson is available for frontend applications w
 
 #### Requirements
 
-* JDK 21
+* JDK 25
 
 ### Build
 
